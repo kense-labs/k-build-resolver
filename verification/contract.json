@@ -1,0 +1,8 @@
+{
+  "scope": "在候选版本中选择同时满足多条 SemVer 比较约束的最高版本，返回原始下标。不做传递依赖回溯。",
+  "domain": "下界与开上界 0 至 7，候选 0 到 5 的不同次序。",
+  "mutant": [
+    "        if ok && (best < 0 || compare(versions[j], versions[best]) > 0) { best = j; } }",
+    "        if ok && (best < 0 || compare(versions[j], versions[best]) < 0) { best = j; } }"
+  ]
+}
