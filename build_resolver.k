@@ -2,7 +2,7 @@ namespace build_resolver;
 
 import std;
 
-fn numeric(s: const u8[:]) -> bool { if s.len == 0 { return false; } for c in s { if !ascii::is_digit(c) { return false; } } return true; }
+inline fn numeric(s: const u8[:]) -> bool { if s.len == 0 { return false; } for c in s { if !ascii::is_digit(c) { return false; } } return true; }
 fn labels(s: const u8[:], pre: bool) -> bool {
     if s.len == 0 { return false; }
     for x in split(s, '.') { if x.len == 0 || (pre && x.len > 1 && x[0] == '0' && numeric(x)) { return false; }
@@ -39,7 +39,7 @@ fn matches(rule: const u8[:], v: const u8[:]) -> bool {
     return compare(v, rule) == 0;
 }
 
-fn resolve_versions(versions: const u8[:][:], rules: const u8[:][:]) -> i64 {
+inline fn resolve_versions(versions: const u8[:][:], rules: const u8[:][:]) -> i64 {
     var best = -1;
     for j in versions.len {
         if !valid(versions[j]) { return -2; } var ok = true;
